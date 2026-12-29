@@ -66,12 +66,17 @@ func main() {
 	}
 
 	log.Printf("Starting server on port %s", port)
+	var protocols http.Protocols
+	protocols.SetHTTP1(true)
+	protocols.SetHTTP2(true)
+	protocols.SetUnencryptedHTTP2(true)
 
 	server := &http.Server{
 		Addr:         ":" + port,
 		Handler:      http.HandlerFunc(ServeHTTP),
 		ReadTimeout:  1 * time.Minute,
 		WriteTimeout: 1 * time.Minute,
+		Protocols:    &protocols,
 	}
 
 	if err := server.ListenAndServe(); err != nil && err != http.ErrServerClosed {
