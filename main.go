@@ -12,6 +12,7 @@ import (
 )
 
 type req struct {
+	Proto      string
 	Method     string
 	Headers    http.Header
 	Body       string
@@ -35,8 +36,8 @@ func ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		scheme = "https"
 	}
 	u, _ := url.Parse(scheme + "://" + r.Host + r.URL.RequestURI())
-
 	resp := req{
+		Proto:   r.Proto,
 		Method:  r.Method,
 		Headers: r.Header,
 		Body:    string(body),
